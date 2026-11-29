@@ -17,3 +17,5 @@ I 1.613 file estratti corrispondono per dimensioni e SHA-256 alla vista ISO lett
 Il grafo statico parziale individua due chiamate a MERLI.DIR, assente dalla vista ISO. Un salto diagnostico diretto al frame 180 di BIVIO3 non risolve il file; non è dimostrato che il punto sia raggiungibile giocando normalmente o produca un difetto visibile. I frame adiacenti 175-179, avviati direttamente, passano invece a CELLE o CELDA5; dai frame 180-181, dopo il tentativo fallito, il test passa a SALABAN. Gli avvii forzati non provano l'accessibilità naturale.
 
 Prossimi passi: verificare scene, puzzle e varianti nel percorso naturale; investigare MERLI solo se se ne dimostra la raggiungibilità; valutare detection e correzione ScummVM specifiche e obblighi di distribuzione. La patch locale resta sperimentale e legata a questa copia. Ogni sessione del launcher conserva i log separatamente.
+
+Il grafo usa soltanto destinazioni letterali nel secondo argomento di `go`/`play`; non interpreta un singolo argomento come movie e non classifica nomi concatenati o calcolati. Il conteggio rimane 370 collegamenti, 368 abbinati e due al nome assente.

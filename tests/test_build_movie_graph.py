@@ -1,4 +1,4 @@
-﻿import importlib.util
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +9,10 @@ spec.loader.exec_module(module)
 
 
 class MovieGraphTests(unittest.TestCase):
+    def test_split_arguments_handles_nested_calls_and_quoted_commas(self):
+        self.assertEqual(module.split_arguments('label(1, 2), "a,b.dir"'), ['label(1, 2)', '"a,b.dir"'])
+        self.assertIsNone(module.split_arguments('label(1, 2, "bad.dir"'))
+
     def test_literal_links_and_missing_targets(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -17,7 +21,7 @@ class MovieGraphTests(unittest.TestCase):
             (source / 'scene.DIR').write_bytes(b'data')
             script = scripts / 'INTRO' / 'INTRO' / 'casts' / 'Internal' / 'ScoreScript 1.ls'
             script.parent.mkdir(parents=True)
-            script.write_text('  go(1, "scene.dir")\n  go(1, "missing.dir")\n  go(variable)\n', encoding='utf-8')
+            script.write_text('  go(1, "scene.dir")\n  go(1, "missing.dir")\n  go(variable)\n  go("scene.dir")\n  go(1, prefix & "scene.dir")\n', encoding='utf-8')
             data = module.collect(scripts, source)
             self.assertEqual(data['script_files'], 1)
             self.assertEqual(len(data['edges']), 2)

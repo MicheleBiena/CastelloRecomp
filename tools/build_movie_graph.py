@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Inventory explicit movie links in local ProjectorRays script dumps.
 
 This static survey is incomplete: dynamic names, indirect calls, runtime conditions,
@@ -11,7 +11,35 @@ import re
 from pathlib import Path, PureWindowsPath
 
 GO_OR_PLAY = re.compile(r'^\s*(?:go|play)\s*\((.*)\)', re.I)
-QUOTED_MOVIE = re.compile(r'"([^"\r\n]+\.(?:dir|dxr|cst|cxt|dcr|exe))"', re.I)
+QUOTED_MOVIE = re.compile(r'^"([^"\r\n]+\.(?:dir|dxr|cst|cxt|dcr|exe))"$', re.I)
+
+
+def split_arguments(text):
+    """Split top-level call arguments; return None for unbalanced syntax."""
+    parts, start, depth, quoted = [], 0, 0, False
+    i = 0
+    while i < len(text):
+        char = text[i]
+        if char == '"':
+            if quoted and i + 1 < len(text) and text[i + 1] == '"':
+                i += 2
+                continue
+            quoted = not quoted
+        elif not quoted:
+            if char == '(':
+                depth += 1
+            elif char == ')':
+                depth -= 1
+                if depth < 0:
+                    return None
+            elif char == ',' and depth == 0:
+                parts.append(text[start:i].strip())
+                start = i + 1
+        i += 1
+    if quoted or depth:
+        return None
+    parts.append(text[start:].strip())
+    return parts
 
 
 def collect(scripts, source):
@@ -30,17 +58,25 @@ def collect(scripts, source):
             call = GO_OR_PLAY.search(line)
             if not call:
                 continue
-            for name in QUOTED_MOVIE.findall(call.group(1)):
-                basename = PureWindowsPath(name.replace('/', '\\')).name.casefold()
-                candidates = actual.get(basename, [])
-                # More than one physical candidate is ambiguous and stays explicit.
-                targets = tuple(sorted(candidates))
-                links[(origin, basename, targets)] += 1
+            # In Director, one-argument go/play names a frame, not a movie.
+            # Count only a literal second argument; skip concatenated/dynamic names.
+            arguments = split_arguments(call.group(1))
+            if arguments is None or len(arguments) != 2:
+                continue
+            movie = QUOTED_MOVIE.fullmatch(arguments[1])
+            if not movie:
+                continue
+            name = movie.group(1)
+            basename = PureWindowsPath(name.replace('/', '\\')).name.casefold()
+            candidates = actual.get(basename, [])
+            # More than one physical candidate is ambiguous and stays explicit.
+            targets = tuple(sorted(candidates))
+            links[(origin, basename, targets)] += 1
     edges = [{'origin_movie': source_name, 'target_basename': target,
               'source_candidates': list(candidates), 'occurrences': count,
               'resolution': 'matched' if len(candidates) == 1 else ('ambiguous' if candidates else 'unmatched')}
              for (source_name, target, candidates), count in sorted(links.items())]
-    return {'method': 'literal filenames in decompiled go/play calls; incomplete static graph',
+    return {'method': 'literal second arguments in decompiled two-argument go/play calls; incomplete static graph',
             'script_files': sum(1 for _ in scripts.rglob('*.ls')),
             'source_director_files': sum(len(v) for v in actual.values()), 'edges': edges}
 
