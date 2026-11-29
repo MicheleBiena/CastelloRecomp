@@ -1,7 +1,8 @@
-﻿# Roadmap
+# Roadmap
 
-1. Consolidare inventario, confronto ISO byte per byte e parser projector con rilocazione controllata o lettura nel contesto originale.
-2. Procurare una build ScummVM ufficiale recente in workspace, annotare versione, verificare detection e avvio, registrare log e isolare gli errori di script, caricamento, XObject, immagini e audio.
-3. Provare ProjectorRays e un secondo estrattore su copie di campioni RIFX/XFIR e sul movie iniziale; confrontare risultati e licenze. Mappare Lscr/Lnam, scene, score, risorse e selezione lingua.
-4. Confrontare fedeltà con DOSBox-X: schermate, coordinate, palette, timing, audio e interazioni. Se non controllabile chiedere all'utente registrazioni e passaggi riproducibili.
-5. Solo dopo scegliere architettura e sviluppare proof of concept basato sui dati originali; non aggiungere meccaniche.
+1. **Completato per la vista ISO disponibile:** inventario, SHA-256 dei 1.613 file e confronto con la directory estratta. Restano eventuali viste alternative e directory vuote.
+2. **In corso:** compatibilità ScummVM e confronto DOSBox-X. Gatto, figura nella finestra, porta e api hanno ricevuto un riscontro positivo dell'utente; resta il gioco completo, comprese le varianti e i puzzle.
+3. **In corso:** correzione audio sperimentale rigenerabile su copia, vincolata a questa edizione. Validare senza alterare la timeline e valutare una correzione ScummVM specifica e una detection upstream. Non distribuire asset o script proprietari.
+4. **In corso:** mappare score, collegamenti e scene. Il grafo dei riferimenti letterali è incompleto; investigare MERLI.DIR mancante soltanto dopo aver stabilito se il riferimento sia raggiungibile nel gioco normale.
+5. Valutare il recupero di altre edizioni linguistiche mediante metadati espliciti e confronti di hash, senza modificare gli originali.
+6. Decidere distribuzione, obblighi di licenza e necessità di eventuali componenti proprie solo dopo le prove di fedeltà. Non avviare una riscrittura dell'engine senza motivazione concreta.

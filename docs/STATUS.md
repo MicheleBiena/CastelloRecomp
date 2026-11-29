@@ -1,7 +1,19 @@
-﻿# Stato al 2026-11-29
+# Stato al 2026-11-30
 
-Completati inventario 1.613 file, hash ISO, confronto nomi ISO, analisi NE e mappe di 75 movie, ricognizione lingue, estrazione grezza del movie incorporato e documentazione iniziale. Scoperta principale: projector 5.0/5.0.1 e movie compatibili con campo versione Director 5, non prova di Director 4. Sorgenti originali non modificate.
+ScummVM 2026.4.0 esegue il gioco su Windows x64 senza DOSBox o Windows 3.1, usando il rilevamento generico Director 5.0.1r26. L'utente riferisce che il gioco sembra funzionare; il log conferma diverse scene e GIOCO5. Non esiste un engine autonomo e la copertura completa non è ancora verificata.
 
-Mancano: confronto ISO contenuti; inventario risorse NE completo; estrazione utilizzabile del movie incorporato (offset assoluti); decompilazione e verifica script, XObjects e scelta lingua; test reali ScummVM e strumenti alternativi; confronto comportamentale. Non esiste un port né è stato dimostrato l'avvio nativo. La fattibilità di supporto con modifiche limitate è aperta. Riferimento all'utente: se l'ambiente legacy non è controllabile, serviranno registrazioni di avvio, scene, hotspot e audio con tempi e istruzioni.
+## Audio e correzione sperimentale
 
-Prossimo passo: testare una build ufficiale ScummVM identificata, diagnosticando detection e primo caricamento; parallelamente provare extractor su campioni, senza caricare asset proprietari pubblicamente.
+Otto handler in tre movie eseguivano una seconda chiamata audio verso un vecchio percorso assoluto; ScummVM fermava il canale dopo l'avvio localizzato. Una copia sperimentale termina quegli handler prima della chiamata difettosa, conservando il percorso localizzato. Il tool accetta solo tre movie con hash noti, non cambia gli originali, modifica 16 byte e genera un manifest locale.
+
+L'utente ha provato gatto e maiale in entrambe le lingue; la figura nella finestra usa file DOREMIFA diversi in inglese e portoghese ed è udibile in entrambe. L'utente riferisce che gatto, figura, porta e api hanno stesso suono e comportamento nella reference DOSBox-X, incluso il timing delle api. Tutti i risultati e i limiti sono in VALIDATION.md; non è una verifica di tutti i puzzle o dell'intero gioco.
+
+Il tentativo di cliccare gatto e figura durante l'animazione del cavallo non ha attivato le varianti previste: l'utente ha osservato input disattivati. I loro script decompilati coincidono a coppie con gli handler già testati, ma la loro accessibilità in altri stati resta da verificare. Anche gli script audio di SCENA2B e SC2BDA5 coincidono; il percorso naturale della seconda variante non è stato verificato.
+
+## Integrità e ricerca
+
+I 1.613 file estratti corrispondono per dimensioni e SHA-256 alla vista ISO letta da tar/libarchive; non sono state verificate viste alternative o directory vuote. Nella copia sperimentale tutti i 1.613 file corrispondono agli originali o alle modifiche previste; su 293 script decompilati dei tre movie cambiano soltanto gli otto previsti. I dati proprietari restano locali e ignorati da Git.
+
+Il grafo statico parziale individua due chiamate a MERLI.DIR, assente dalla vista ISO. Un salto diagnostico diretto al frame 180 di BIVIO3 non risolve il file; non è dimostrato che il punto sia raggiungibile giocando normalmente o produca un difetto visibile. I frame adiacenti 175-179, avviati direttamente, passano invece a CELLE o CELDA5; dai frame 180-181, dopo il tentativo fallito, il test passa a SALABAN. Gli avvii forzati non provano l'accessibilità naturale.
+
+Prossimi passi: verificare scene, puzzle e varianti nel percorso naturale; investigare MERLI solo se se ne dimostra la raggiungibilità; valutare detection e correzione ScummVM specifiche e obblighi di distribuzione. La patch locale resta sperimentale e legata a questa copia. Ogni sessione del launcher conserva i log separatamente.

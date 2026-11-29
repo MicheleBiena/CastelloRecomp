@@ -1,4 +1,4 @@
-﻿# Ricerca: risultati e limiti
+# Ricerca: risultati e limiti
 
 Data: 2026-11-29. Analisi statica di `C:\RetroPC\CASTELO`; 1.613 file, 75 movie, 1.287 file audio e 246 PCT. ISO SHA-256 `645359ac53edab08ca2d2e5c92d8520af44cb4bc0ff3cbd1546cc0420a306842`. L'elenco ISO ottenuto con tar coincide con la directory per nomi case-insensitive; contenuti, attributi, eventuali viste alternative del filesystem e directory vuote non sono verificati.
 
@@ -10,12 +10,125 @@ Il projector NE importa KERNEL, USER, GDI, KEYBOARD, WIN87EM, COMMDLG, MMSYSTEM,
 
 ## Strumenti esistenti
 
-[ScummVM Director](https://github.com/scummvm/scummvm/tree/master/engines/director) tratta Director 5 e presenta supporto a parser, Lingo, score e palette. Ricerca per titoli e `castelo`/`castello` nella [tabella di detection](https://raw.githubusercontent.com/scummvm/scummvm/master/engines/director/detection_tables.h) senza corrispondenza; non è una verifica esaustiva per alias o varianti. ScummVM non era nel PATH: nessun test di avvio, detection o compatibilità effettiva. Prima provare un build recente e raccogliere log per identificare detection, caricamento, Lingo e dipendenze. Engine GPL-3.0-or-later; valutare conseguenze prima di distribuire modifiche.
+[ScummVM Director](https://github.com/scummvm/scummvm/tree/master/engines/director) tratta Director 5 e presenta supporto a parser, Lingo, score e palette. Ricerca per titoli e `castelo`/`castello` nella [tabella di detection](https://raw.githubusercontent.com/scummvm/scummvm/master/engines/director/detection_tables.h) senza corrispondenza; non è una verifica esaustiva per alias o varianti. ScummVM non era inizialmente nel PATH; le prove successive con la build 2026.4.0 sono descritte sotto e nel registro di validazione. Engine GPL-3.0-or-later; valutare conseguenze prima di distribuire modifiche.
 
-[ProjectorRays](https://github.com/ProjectorRays/ProjectorRays) documenta decompilazione e ricostruzione di file modificabili, licenza MPL-2.0; README non specifica con precisione copertura Director 5, non è installato e non è stato eseguito. Non presumere che tutti i 3.280 chunk siano decompilabili. [LibreShockwave](https://github.com/LibreShockwave/LibreShockwave), [DirectorCastRipper](https://github.com/n0samu/DirectorCastRipper) e [director-files-extract](https://github.com/n0samu/director-files-extract) meritano prove comparative e verifica licenze/versioni. [unpacker.py](https://github.com/59de44955ebd/unpacker.py) è un candidato, ma nessuna compatibilità con questo projector è stata dimostrata. Nessun codice esterno è stato integrato.
+[ProjectorRays](https://github.com/ProjectorRays/ProjectorRays) documenta decompilazione e ricostruzione di file modificabili, licenza MPL-2.0; Il README non specifica con precisione la copertura Director 5; la release 0.2.0 è stata provata sui movie di questa copia, come documentato sotto. Non presumere che tutti i 3.280 chunk siano decompilabili. [LibreShockwave](https://github.com/LibreShockwave/LibreShockwave), [DirectorCastRipper](https://github.com/n0samu/DirectorCastRipper) e [director-files-extract](https://github.com/n0samu/director-files-extract) meritano prove comparative e verifica licenze/versioni. [unpacker.py](https://github.com/59de44955ebd/unpacker.py) è un candidato, ma nessuna compatibilità con questo projector è stata dimostrata. Nessun codice esterno è stato integrato.
 
-[DirPlayer](https://github.com/igorlira/dirplayer-rs) è un emulatore Shockwave Rust GPL-3.0 con applicazione standalone e debugger; la copertura del nostro Director 5, Lingo, audio e projector non è verificata. Non dedurre compatibilità dal linguaggio. Non sono stati rilevati tool di runtime/extractor disponibili nel PATH; non è stato scaricato né eseguito alcun runtime terzo.
+[DirPlayer](https://github.com/igorlira/dirplayer-rs) è un emulatore Shockwave Rust GPL-3.0 con applicazione standalone e debugger; la copertura del nostro Director 5, Lingo, audio e projector non è verificata. Non dedurre compatibilità dal linguaggio. Gli strumenti di terze parti usati per le prove sono scaricati localmente in third_party, esclusa da Git.
 
 ## Ulteriori incognite
 
 Riferimenti letterali SUONI/ITA/ENG rilevati nei 75 file (ricerca grezza, possibili falsi positivi); selezione lingua e XObjects non interpretati. Audio portoghese/inglese è riferito dall'utente, non verificato con ascolto; non è dimostrato che ITA derivi da una precedente edizione italiana. Nessuna trascrizione. Vedi LOCALIZATION.md. Non sono stati confrontati screenshot, output, puzzle o fedeltà con l'ambiente legacy.
+
+## Prove del 2026-11-29
+
+- ScummVM 2026.4.0 Windows x64, ZIP ufficiale SHA-256 `fb60cfc0828ed86ef24a60c04b9390676493ab85892d81c56d1de90367d56736`, coincidente con checksum pubblicato. `--detect` sulla copia isolata segnala `director-win-fallback`, Director 5.0.1r26 e variante sconosciuta, tail MD5 `e332843c6d359c12edbeb18819ba7fde` (non SHA-256 completo).
+- Un'esecuzione headless con SDL dummy, audio dummy e `--gfx-mode=surfacesdl` ha caricato `CASTELO.EXE`, eseguito il movie iniziale e registrato il passaggio a `CASTELLO/SCELTA.DIR`, poi è stata interrotta al timeout di 8 secondi. Non abbiamo osservato output video/audio. Il log è locale `work/scummvm/run.log`. Le ripetizioni sono instabili: alcune non raggiungono il movie e producono `SDL_BlitSurface failed`; non attribuire ancora l'errore al gioco. `tools/scummvm_smoke.py` segnala il successo solo quando il log contiene il caricamento di SCELTA, altrimenti ritorna errore. Prossimo passo: prova con vero backend video e input.
+- ProjectorRays 0.2.0, release ufficiale, SHA-256 del binario `e9814428ee503cf129b6f5cff54524177b7bdd63201a9095d8d19433535c70db` (identificativo locale, non checksum ufficiale verificato). Su copie di tutti i 75 movie `--dump-scripts` è terminato con codice 0, producendo 2.952 `.ls` e 2.952 `.lasm`. Ciò non dimostra correttezza semantica né copertura di tutte le 3.280 voci Lscr; verificare eventuali contenuti vuoti, duplicati e bytecode non decompilato. Su `7PORTEX.DIR`, aggiungere `--dump-json` ha causato exit 0xc0000005 dopo output parziale; senza tale opzione i due campioni RIFX e XFIR funzionano. Output e script restano in work, fuori Git.
+- Negli script decompilati di SCELTA, alcuni handler `mouseUp` assegnano a `versione` 1 o 2. Un handler del movie 7PORTEX usa `versione=1` per Suoni/Ita e `versione=2` per Suoni/Eng, scegliendo separatori Windows o Macintosh in base a machineType. È evidenza statica della selezione; non è un test di ascolto o equivalenza.
+
+Una successiva prova con backend video Windows e finestra nascosta ha raggiunto di nuovo SCELTA.DIR; il wrapper con `--video windows` ha riprodotto il risultato (timeout dopo 12 secondi). Audio ancora dummy, nessuna osservazione di pixel o interazioni. I log sono in `work/scummvm/run-windows.log` e `work/scummvm/repro-win/`.
+
+Controllo preliminare dei 2.952 `.ls`: 2.949 contengono un handler `on`, 3 sono vuoti; la ricerca semplice di indicatori testuali di opcode sconosciuti non ha trovato corrispondenze. Questa verifica non garantisce la correttezza della decompilazione. Nessuno dei 75 processi ha prodotto testo su stderr nel secondo passaggio.
+
+## Verifica grafica
+
+ScummVM 2026.4.0, backend Windows e audio dummy, debugflag `screenshot`: sono stati acquisiti frame locali 640×480 della transizione dal projector a SCELTA. Il frame di SCELTA mostra due pulsanti: Português ed English. Acquisizione con `tools/scummvm_smoke.py --video windows --capture-frames`; le immagini rimangono in `work` e non vanno pubblicate.
+
+Avviando direttamente `CASTELLO/GRILLOX.DIR` con `--start-movie`, il renderer ha mostrato una sequenza che passa dal logo Porto Editora a vari personaggi medievali. I frame 100 e 300 differiscono: prova di avanzamento visivo, non di fedeltà del timing. Questo avvio diretto salta SCELTA e non dimostra la scelta della lingua o gli stati iniziali normali. Sono stati inviati messaggi mouse Win32 alla finestra di test, anche dopo la comparsa dei pulsanti: non si è osservato cambio scena. Il meccanismo di input automatico non è stato validato, quindi non è una prova di un difetto del gioco o di ScummVM. Sono necessari clic reali e confronto con DOSBox-X; audio ancora non verificato (driver dummy).
+
+## Riscontro interattivo dell'utente
+
+L'utente riferisce che il gioco sembra pienamente funzionante su ScummVM. Il log locale mostra caricamento di SCELTA, GRILLOY, SCENA1, SCENA2A, SCENA3, SCENA5, GAT, GIOSTRA e GIOCO5. Il controllo non equivale a un completamento esaustivo o a un confronto della fedeltà.
+
+Il log riporta due fallimenti di apertura per i percorsi assoluti legacy `c:\castle\cd\scena2\doremifa.aif` e `c:\castle\cd\scena2\gatto.aif`. File omonimi sono presenti nelle cartelle ENG e ITA di SUONI/SCENA2; gli script decompilati contengono sia chiamate ai percorsi assoluti sia chiamate attraverso un gestore audio. Non si può ancora dedurre che i suoni manchino effettivamente: è necessario riprodurre le interazioni e confrontare l'audio con la reference. Non modificare le risorse originali.
+
+## Audit ISO e percorsi audio
+
+Il confronto SHA-256 in streaming di tutti i 1.613 file regolari dell'ISO rispetto ai file estratti ha dato 1.613 corrispondenze; nessun file locale supplementare. La prova usa la vista esposta dal tar/libarchive installato, non verifica viste alternative del filesystem o directory vuote. Dettagli in `reports/iso-contents.json`, ignorato da Git.
+
+`tools/audit_lingo_paths.py` ha rilevato 8 occorrenze di 5 percorsi audio assoluti in SCENA2A, SCENA2B e SC2BDA5. Per i cinque nomi in SUONI/SCENA2, GATTO, API1, MAIALE e PORTA2B sono identici tra le directory di lingua; DOREMIFA differisce (ENG 3,718 s; ITA 3,406 s). Le corrispondenze per nome non provano che gli asset siano l'obiettivo originale dei percorsi assoluti. Gli script decompilati mostrano anche una chiamata su enterFrame tramite `suona`, che seleziona la cartella secondo la variabile `versione`. L'ordine degli eventi e l'audio effettivo sono da confrontare in esecuzione.
+
+La lettura del [sorgente Director ScummVM](https://github.com/scummvm/scummvm/blob/master/engines/director/sound.cpp) mostra che `playFile` tenta di aprire il file, quindi ferma il canale prima di passare lo stream al mixer; questo è il comportamento del sorgente master consultato, da riconfermare per la build 2026.4.0. Non basta a dedurre se un altro handler riproduca successivamente il suono. Non è stata applicata alcuna patch.
+
+## Diagnosi del gatto e prova isolata
+
+L'utente riferisce assenza del suono. Il log diagnostico mostra due chiamate consecutive sul canale 2: prima il gestore localizzato risolve `SUONI/ENG/SCENA2/GATTO.AIF`, poi il vecchio percorso assoluto fallisce e il canale viene fermato. L'ordine osservato spiega il silenzio segnalato; non è ancora un confronto con il comportamento originale in DOSBox-X.
+
+È stata preparata una copia sperimentale indipendente con `tools/prepare_cat_probe.py`, aggiungendo `SCENA2/GATTO.AIF` soltanto dopo aver verificato che le copie ENG e ITA sono identiche SHA-256 (`7956933ceb7d90351f5f9fdf0d58bb26a257d3e97266cfda0d732d6e54c2082e`). Una prova ScummVM di risoluzione generica del vecchio percorso ha trovato l'alias. Questo test ha usato il percorso come start-movie, non ha riprodotto audio né simulato il clic: la verifica interattiva dell'alias è ancora necessaria. Nessuna modifica ai dati originali; nessun alias per DOREMIFA, che varia con la lingua.
+
+### Risultato interattivo alias gatto
+
+L'utente riferisce che il suono del gatto si sente correttamente con la copia sperimentale. Il log della prova English conferma che il percorso localizzato viene risolto, poi il vecchio percorso viene risolto su `SCENA2/GATTO.AIF`; in tale prova non compare il precedente errore di apertura del gatto. La prova interessa questo effetto e questa copia, non conferma altri hotspot o le differenze rispetto a DOSBox-X. L'alias riavvia il file sul canale, quindi occorre controllare timing e comportamento della reference prima di considerarlo una correzione definitiva.
+
+Nel codice [ScummVM Director](https://github.com/scummvm/scummvm/blob/master/engines/director/lingo/lingo-patcher.cpp) esistono meccanismi di patch per handler specifici del gioco; sono una pista per una correzione che mantenga la scelta della lingua, ma non sono stati provati o integrati qui. Non rimuovere chiamate dagli script senza verificare eventi e comportamento originale.
+
+## Esperimento: eliminare la seconda chiamata audio
+
+Per questa precisa copia portoghese è stata preparata una copia isolata con 8 handler modificati in SCENA2A, SCENA2B e SC2BDA5. Negli otto casi lo script originale passa prima a un frame che usa il gestore localizzato e poi, al ritorno, esegue una chiamata audio a un vecchio percorso assoluto. La prova sostituisce soltanto la seconda chiamata con la fine dell'handler; la selezione lingua continua a dipendere dal gioco. Questa è una correzione sperimentale, non un'affermazione sul comportamento in DOSBox-X.
+
+Il tool `tools/prepare_lingo_probe.py` accetta solo i tre SHA-256 noti, verifica i confini della mmap, identificativi dei cast, struttura e impronta degli handler e i percorsi attesi prima di creare una nuova copia. Modifica 16 byte complessivi nei tre file, senza variare la lunghezza; produce un manifest locale con offset e hash. La struttura Lscr è stata studiata anche usando il [sorgente ProjectorRays 0.2.0](https://github.com/ProjectorRays/ProjectorRays/tree/v0.2.0/src/director), MPL-2.0; nessun codice del progetto esterno è stato copiato.
+
+ProjectorRays ha riletto i tre movie modificati: nei confronti degli 8 script decompilati, l'unica riga rimossa è la seconda chiamata. ScummVM ha caricato la schermata iniziale e, con avvio diretto, tutti e tre i movie modificati. Un frame 640x480 di SCENA2A (numero 100) confrontato in RGB con la copia non modificata è identico; non dimostra identità degli altri frame. Test unitari: controlli su hash, byte previsti e rifiuto di dati non riconosciuti. Non sono ancora stati provati clic, suoni, entrambe le lingue o fedeltà al timing.
+
+### Prova interattiva patch Lingo: inglese
+
+L'utente riferisce che gli animali provati sembrano funzionare. Il log della prova mostra, tra gli altri, due chiamate localizzate per GATTO e una per MAIALE, con risoluzione ai file ENG, e non contiene fallimenti di apertura ai vecchi percorsi SCENA2. Sono apparsi anche caricamenti per mucca, cavallo e gallo; non tutti questi usano gli handler modificati. Non sono stati verificati in quella sessione API1, DOREMIFA o PORTA2B, né la lingua portoghese. Questa prova non sostituisce il confronto con la reference.
+
+### Verifica portoghese e individuazione hotspot DOREMIFA
+
+L'utente riferisce che sente tutti i suoni provati. Il log portoghese mostra risoluzione dei file da SUONI/ITA/SCENA2, inclusi GATTO e MAIALE, senza tentativi falliti sul vecchio percorso nella sessione. Non risultano ancora chiamate per DOREMIFA.
+
+Un avvio diretto di SCENA2A con il canale ScummVM `images` al livello 5 ha associato lo score script 176, che richiama il percorso legacy DOREMIFA, allo sprite con bounding box (122, 213)-(140, 250) a 640x480: la figura nella finestra sulla sinistra del gatto nella schermata esterna. Lo start diretto non inizializza necessariamente la lingua, perciò identifica il bersaglio ma non verifica audio. In entrambe le lingue occorre cliccare quel punto passando dalla scelta normale e verificare il log e l'ascolto.
+
+La prova interattiva sulla figura nella finestra ha confermato che l'utente sente il suono in portoghese; il log mostra la chiamata a DOREMIFA e la risoluzione di `CASTELLO/SUONI/ITA/SCENA2/DOREMIFA.AIF`, senza la successiva chiamata al vecchio percorso. La stessa interazione in inglese non è ancora stata verificata.
+
+La stessa figura è stata provata dall'utente in inglese: il suono si sente e il log mostra `CASTELLO/SUONI/ENG/SCENA2/DOREMIFA.AIF`, diverso dalla versione portoghese, senza successiva chiamata al percorso assoluto. Le due lingue sono quindi verificate per questo hotspot nella copia sperimentale; rimane il confronto con DOSBox-X.
+
+## Confronto con la reference e integrità della copia
+
+L'utente ha confrontato gatto e figura nella finestra con la versione in DOSBox-X/Windows 3.1 e riferisce stesso suono e comportamento. Il test è un riscontro dell'utente su questi due hotspot, non su tutte le scene.
+
+`tools/verify_lingo_probe.py` ha confrontato tutti i 1.613 file della copia con il CD: nessun file mancante, aggiuntivo o diverso oltre alle modifiche Lingo pianificate. Confrontando gli script decompilati dei tre movie si trovano 293 script in ciascuna versione, nessuna aggiunta o rimozione e soltanto gli 8 handler previsti differenti. Gli script e i log restano locali.
+
+### Prova della porta
+
+L'utente riferisce che la porta si apre con animazione e cigolio nella copia con patch. Il log della prova English contiene la chiamata al gestore localizzato e la risoluzione di `CASTELLO/SUONI/ENG/SCENA2/PORTA2B.AIF`; non risultano file audio non aperti nella sessione. La prova conferma l'interazione osservata, ma non ancora l'equivalenza rispetto a DOSBox-X né la variante SC2BDA5.
+
+L'utente ha confrontato l'apertura della porta e il cigolio con DOSBox-X, riferendo comportamento identico. Il log della prova nativa conferma PORTA2B inglese. Non è ancora verificata la variante SC2BDA5.
+
+### Localizzazione del controllo API1
+
+Una scansione di 41 frame campionati di SCENA2A mediante ScummVM ha localizzato lo score script 183 (che richiama `api1.aif`) al frame di partenza 901 e successivi campioni fino a 976: bbox logico (42,264)-(95,295). Il marker `Grillo` inizia al frame 887; lo score script 278, che fa `go("grillo")`, è associato nella scena iniziale al pulsante della mascotte in alto a destra. Questo suggerisce di attivare la mascotte e cercare l'hotspot sopra la tettoia sinistra. Avvii diretti ai frame non ricostruiscono necessariamente palette o stato; il percorso e l'audio devono essere confermati interattivamente. Scansione riproducibile con `tools/scummvm_score_scan.py`; output e screenshot proprietari restano locali.
+
+Nella sessione bee-check il log mostra che l'utente ha raggiunto SCENA2A: è la stessa scena del gatto già provata. L'indicazione precedente di cercare una nuova scena era ambigua. Al momento della verifica il pulsante della mascotte è in alto a destra; il possibile hotspot API1 nel frame Grillo si trova presso il tetto della tettoia sinistra. La sequenza dal gameplay normale non è ancora stata confermata.
+
+### Prova delle api e timing
+
+L'utente conferma che l'hotspot API funziona nella copia sperimentale: sente prima l'audio, poi vede partire le api, e il suono termina quando escono di scena. Non sa ancora se il ritardo sia presente nella reference. Il log mostra il passaggio a `api` e la risoluzione del file inglese `API1.AIF` alle 18:16:00 e il ritorno al frame `base` alle 18:16:06; i timestamp hanno precisione di un secondo. Il file AIFF originale ha durata circa 5,655 s. Questi dati sono compatibili con la durata riportata ma non dimostrano sincronizzazione o fedeltà dell'avvio.
+
+Confrontati in tutti e tre i movie originali e modificati: i chunk VWSC (score), VWLB (marker), CLUT e BITD (bitmap) hanno hash identici. La modifica cambia solo i byte previsti negli handler Lscr, ma questo non esclude effetti indiretti sul timing di esecuzione: occorre confronto interattivo con DOSBox-X.
+
+L'utente ha confrontato il timing delle api con DOSBox-X e riferisce che suono e animazione si comportano esattamente allo stesso modo. Il log originale della prima prova nativa era stato sovrascritto da un successivo avvio nella stessa directory; i risultati erano già stati registrati sopra. Per evitare ulteriori perdite il launcher ora crea una cartella `sessions/<data-id>/` distinta per ogni esecuzione; i log precedenti in radice restano invariati. Il comportamento è stato verificato con due avvii simulati e un avvio reale automatizzato.
+
+### Varianti ancora da coprire
+
+Un'ispezione dei frame avviati direttamente associa, in SCENA2A, il controllo del cavallo allo script 191 e alla bbox (191,385)-(235,461) nel frame iniziale. Lo script effettua `go("cavallo")`; a partire da frame campionati nell'intervallo 826-876, gli sprite della figura e del gatto sono associati agli script modificati 260 e 261. Gli avvii diretti non riproducono necessariamente tutti gli stati del gioco, quindi bisogna verificare con input normale se sia possibile cliccare tali sprite durante l'animazione. La variante SC2BDA5 è raggiunta da uno script del movie BIVIO4, ma il percorso interattivo completo non è ancora stato verificato.
+
+Verifica successiva: l'utente riferisce che durante l'animazione gli input sono disattivati. Il log della prova mostra il cavallo, poi ritorno a `base`, quindi clic sul gatto gestito dallo script 182. L'ipotesi precedente che 260/261 fossero cliccabili durante il cavallo non è dimostrata e non va proposta come percorso verificato. La disattivazione degli input nella reference originale è un ricordo dell'utente, non ancora un confronto documentato.
+
+### Confronto delle varianti senza nuovi test interattivi
+
+Il confronto dei dump ProjectorRays originali mostra che gli script 176/260 e 182/261 di SCENA2A sono rispettivamente identici. Fra SCENA2B e SC2BDA5 sono identici i decompilati dello score script 166, dello score script 177 che avvia l'audio localizzato e del movie script 60 contenente il gestore audio. Le stesse cinque coppie coincidono dopo la patch. `tools/compare_script_variants.py` riproduce il confronto. Questo rafforza la verifica della trasformazione, ma non prova accessibilità, eventi o stato di ciascuna variante in gioco.
+
+Analisi statica delle diramazioni: SCENA2A può passare a SCENA5, quindi BIVIO, BIVIO3, BIVIO4 e SC2BDA5. Scansioni dei frame individuano potenziali hotspot, ma nessuno ha ancora verificato questo intero percorso con input reale. Non guidare l'utente attraverso una sequenza presentata come certa prima di tale verifica.
+
+## Riferimenti letterali tra movie e MERLI
+
+`tools/build_movie_graph.py` ha trovato 370 collegamenti distinti espliciti con nomi letterali in chiamate decompilate `go`/`play`: 368 sono abbinati a file del CD e due sono riferimenti allo stesso `MERLI.DIR`, da BIVIO e BIVIO3. Il file non compare né nella directory estratta né nella vista ISO confrontata. Lo score script 36 di entrambi i movie lo nomina.
+
+Un avvio diretto diagnostico di BIVIO3 al frame 180 (marker `merli`), con audio virtuale e modalità veloce, ha effettivamente tentato la risoluzione del nome senza trovare il file; il log mostra il fallimento e la prosecuzione del caricamento dei frame successivi. Questo salto artificiale non dimostra che il frame sia raggiungibile dalla navigazione normale, né che provochi un difetto visibile. Non ricostruire il movie mancante o modificare il gioco sulla base di questa sola osservazione. Il grafo non comprende nomi calcolati, chiamate indirette o tutti i possibili eventi; i 368 abbinamenti non sono prova di completa funzionalità.
+
+Per SC2BDA5, i riferimenti statici suggeriscono un percorso attraverso SCENA5, BIVIO, BIVIO3 e BIVIO4; alcune coordinate sono state esaminate avviando frame isolati, non con navigazione completa. Resta una pista di ricerca, non una procedura confermata da richiedere all'utente.
+
+Il 30 novembre la prova artificiale dei frame vicini di BIVIO3 ha mostrato passaggi a CELLE per 175-177 e CELDA5 per 178-179; i frame 180-181 tentano MERLI e poi passano a SALABAN. La scansione diretta non dimostra che si possa arrivare naturalmente al frame 180. I log sono locali in `work/scummvm/lingo-probe/merli-neighbour-frames`.

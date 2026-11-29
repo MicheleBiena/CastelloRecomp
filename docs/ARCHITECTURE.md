@@ -1,13 +1,13 @@
-﻿# Architettura: decisione provvisoria
+# Architettura: scelta di lavoro
 
-La prima prova consigliata è ScummVM Director su Windows x64 con una build identificata, logging e una detection o configurazione sperimentale per questa copia. Ha già componenti pertinenti a Director 5; la quantità di lavoro, il supporto al projector Win16 incorporato, XObjects, audio e comportamento non sono ancora misurati. Se funziona, cercare un contributo upstream riproducibile senza allegare dati protetti. GPL-3.0-or-later influenza la distribuzione del codice derivato.
+ScummVM Director in C++ è la strada preferita: la versione Windows x64 2026.4.0 carica il projector e, secondo il riscontro interattivo dell'utente, il gioco sembra pienamente funzionante. I log confermano diversi passaggi tra scene e l'accesso a GIOCO5. Mancano una prova completa, la verifica dei due riferimenti audio falliti e il confronto con la reference DOSBox-X. Il rilevamento corrente è generico: valutare una voce dedicata e un contributo upstream senza dati proprietari. Il codice ScummVM è GPL-3.0-or-later; documentare gli obblighi prima di distribuire derivati.
 
-| Strategia | Beneficio | Incognita / costo |
+| Strategia | Vantaggio | Limite |
 |---|---|---|
-| ScummVM C++ | runtime e Lingo esistenti; possibile upstream, Windows x64 | compatibilità del titolo e GPL da verificare |
-| ProjectorRays / altri | potenziale recupero script e cast per studio | nessuna prova sui file; non è un runtime completo |
-| Estrarre projector | startup e metadati recuperabili | offset assoluti; non elimina necessità di runtime |
-| DirPlayer Rust | VM e debugger esistenti | Director 5 e questo formato non verificati; GPL-3.0 |
-| Engine dedicato Rust/C++ | controllo e dipendenze selezionabili | costo e fedeltà ignoti, serve interpretare timeline, Lingo e asset |
+| ScummVM C++ | runtime originale reimplementato, esecuzione interattiva già osservata, upstream | copertura e fedeltà complete da verificare; GPL |
+| ProjectorRays e altri | 2.952 script decompilati per ricerca | correttezza e completezza non dimostrate; non è un runtime |
+| Estrarre projector | accesso ai dati incorporati | offset assoluti; serve comunque un runtime |
+| DirPlayer Rust | VM e debugger esistenti | compatibilità del gioco non verificata; GPL-3.0 |
+| Engine dedicato Rust/C++ | controllo e dipendenze selezionabili | molto lavoro aggiuntivo, fedeltà incerta |
 
-Rust è preferibile solo se i test dimostrano vantaggio pratico per un engine indipendente; C++ con ScummVM potrebbe riutilizzare molto più comportamento esistente. Prestazioni, licenze delle dipendenze, packaging e localizzazione sono da misurare. Nessun confronto di funzionalità garantisce avvio o fedeltà. Non implementare un engine definitivo finché il test runtime non chiarisce gli ostacoli.
+La preferenza per Rust non giustifica la riscrittura di un runtime quando quello C++ già esistente esegue il titolo. Un engine indipendente resta un'opzione solo se test o requisiti dimostrano limiti sostanziali di ScummVM. Prestazioni, distribuzione, localizzazione futura e obblighi delle dipendenze devono ancora essere valutati.
