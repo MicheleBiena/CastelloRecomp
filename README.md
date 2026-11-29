@@ -17,3 +17,5 @@ I percorsi sono esempi configurabili; i report sono locali e ignorati da Git. Il
 ScummVM 2026.4.0 ha eseguito questa copia su Windows x64. Una correzione sperimentale dei percorsi audio opera solo su una nuova copia locale e riconosce tre movie mediante SHA-256; non è una patch universale. L'utente ha confrontato quattro interazioni con DOSBox-X con esito positivo, ma scene e puzzle non sono ancora verificati completamente. I comandi per creare, verificare e avviare la copia sono in [pipeline](docs/ASSET_PIPELINE.md); la ricerca è in [RESEARCH.md](docs/RESEARCH.md). ScummVM e ProjectorRays devono essere ottenuti separatamente dalle loro fonti ufficiali; questo repository non contiene i loro binari né gli asset del gioco.
 
 Il [registro delle verifiche](docs/VALIDATION.md) distingue i casi provati dall'utente e le varianti ancora da verificare.
+
+I dati per una futura identificazione ScummVM sono in [DETECTION.md](docs/DETECTION.md).

@@ -42,3 +42,5 @@ Per il confronto statico dei decompilati delle varianti: `python tools/compare_s
 Per costruire il grafo statico parziale dai dump locali: `python tools/build_movie_graph.py --scripts work/rays/repro/output --source "C:\RetroPC\CASTELO" --output reports/movie-graph.json`. Le destinazioni dinamiche e il significato dei collegamenti non sono verificati; il report resta locale.
 
 Per ripulire periodicamente i frame intermedi rigenerabili: `python tools/prune_frames.py` elenca il totale senza modifiche; `python tools/prune_frames.py --apply` rimuove solo frame intermedi automatici in `work/scummvm/**/dumps`, preservando estremi, riferimenti, log e screenshot utente. Non elimina copie del gioco o sorgenti.
+
+La copia cat-only e gli input duplicati del primo passaggio ProjectorRays sono stati rimossi dopo confronto degli hash; si conservano i manifest e i risultati. Possono essere rigenerati con i rispettivi strumenti in nuove directory di lavoro. La copia Lingo usata per il gioco è stata ricontrollata dopo la pulizia.

@@ -21,3 +21,7 @@ Prossimi passi: verificare scene, puzzle e varianti nel percorso naturale; inves
 Il grafo usa soltanto destinazioni letterali nel secondo argomento di `go`/`play`; non interpreta un singolo argomento come movie e non classifica nomi concatenati o calcolati. Il conteggio rimane 370 collegamenti, 368 abbinati e due al nome assente.
 
 L'analisi dei dump BIVIO/BIVIO3 non ha trovato un `go("merli")` locale; gli avvii diagnostici dei frame vicini non provano comunque che MERLI sia irraggiungibile. Quattro transizioni verso SC2BDA5 sono state osservate con frame forzati separati, non tramite navigazione interattiva completa.
+
+Preparata una scheda per futura detection ScummVM: MD5 tail e SHA-256 di projector e SCELTA.DIR in DETECTION.md; il primo valore coincide col fallback. Il secondo file è solo un possibile controllo aggiuntivo, non prova di unicità dell'edizione. Nessuna patch upstream o build modificata è stata ancora testata.
+
+Pulizia del 30 novembre: rimossi frame intermedi rigenerabili, la copia ProjectorRays duplicata, gli input Director identici alle sorgenti e la vecchia copia cat-only. Prima delle ultime rimozioni sono stati confrontati hash e nomi; manifest, log, risultati e copia Lingo corrente sono conservati. Una nuova verifica conferma 1.613 file nella copia Lingo senza differenze inattese.
