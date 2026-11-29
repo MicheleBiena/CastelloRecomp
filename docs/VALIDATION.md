@@ -22,3 +22,5 @@ L'ipotesi di attivare le varianti 260 e 261 cliccando durante l'animazione del c
 Confronto statico aggiuntivo: i decompilati delle coppie 176/260 e 182/261 sono rispettivamente identici. SCENA2B e SC2BDA5 hanno decompilati identici per gli script 166 e 177 e per il gestore audio 60, sia prima sia dopo la modifica. Questo non sostituisce un test interattivo dello stato e delle transizioni della variante.
 
 Sono state osservate separatamente, con avvio forzato e audio virtuale, le transizioni SCENA5 ? BIVIO ? BIVIO3 ? BIVIO4 ? SC2BDA5. Non è un percorso interattivo completo e non prova lo stato delle variabili o gli hotspot effettivamente disponibili.
+
+L'ipotesi di percorso naturale verso SC2BDA5 è descritta in RESEARCH.md: è ricostruita da script, bbox e transizioni forzate; non è stata ancora confermata con una sequenza continua di clic.

@@ -25,3 +25,5 @@ L'analisi dei dump BIVIO/BIVIO3 non ha trovato un `go("merli")` locale; gli avvi
 Preparata una scheda per futura detection ScummVM: MD5 tail e SHA-256 di projector e SCELTA.DIR in DETECTION.md; il primo valore coincide col fallback. Il secondo file è solo un possibile controllo aggiuntivo, non prova di unicità dell'edizione. Nessuna patch upstream o build modificata è stata ancora testata.
 
 Pulizia del 30 novembre: rimossi frame intermedi rigenerabili, la copia ProjectorRays duplicata, gli input Director identici alle sorgenti e la vecchia copia cat-only. Prima delle ultime rimozioni sono stati confrontati hash e nomi; manifest, log, risultati e copia Lingo corrente sono conservati. Una nuova verifica conferma 1.613 file nella copia Lingo senza differenze inattese.
+
+Preparata un'ipotesi dettagliata di navigazione verso SC2BDA5 sulla base di score, immagini e transizioni forzate; resta da confermare con input normali, senza clic durante le animazioni. Gli screenshot di riferimento sono conservati localmente e i frame intermedi sono stati ripuliti.
