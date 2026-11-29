@@ -20,3 +20,5 @@ I successivi controlli utili sono coprire le varianti 260 e 261 e SC2BDA5 nel pe
 L'ipotesi di attivare le varianti 260 e 261 cliccando durante l'animazione del cavallo non è confermata: l'utente ha verificato che in quella fase gli input sono disattivati. Il log mostra il ritorno alla base prima del successivo clic sul gatto, gestito dallo script 182. La sola presenza di uno sprite in un frame non prova che sia interattivo.
 
 Confronto statico aggiuntivo: i decompilati delle coppie 176/260 e 182/261 sono rispettivamente identici. SCENA2B e SC2BDA5 hanno decompilati identici per gli script 166 e 177 e per il gestore audio 60, sia prima sia dopo la modifica. Questo non sostituisce un test interattivo dello stato e delle transizioni della variante.
+
+Sono state osservate separatamente, con avvio forzato e audio virtuale, le transizioni SCENA5 ? BIVIO ? BIVIO3 ? BIVIO4 ? SC2BDA5. Non è un percorso interattivo completo e non prova lo stato delle variabili o gli hotspot effettivamente disponibili.

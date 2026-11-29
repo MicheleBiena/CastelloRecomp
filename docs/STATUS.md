@@ -19,3 +19,5 @@ Il grafo statico parziale individua due chiamate a MERLI.DIR, assente dalla vist
 Prossimi passi: verificare scene, puzzle e varianti nel percorso naturale; investigare MERLI solo se se ne dimostra la raggiungibilità; valutare detection e correzione ScummVM specifiche e obblighi di distribuzione. La patch locale resta sperimentale e legata a questa copia. Ogni sessione del launcher conserva i log separatamente.
 
 Il grafo usa soltanto destinazioni letterali nel secondo argomento di `go`/`play`; non interpreta un singolo argomento come movie e non classifica nomi concatenati o calcolati. Il conteggio rimane 370 collegamenti, 368 abbinati e due al nome assente.
+
+L'analisi dei dump BIVIO/BIVIO3 non ha trovato un `go("merli")` locale; gli avvii diagnostici dei frame vicini non provano comunque che MERLI sia irraggiungibile. Quattro transizioni verso SC2BDA5 sono state osservate con frame forzati separati, non tramite navigazione interattiva completa.
