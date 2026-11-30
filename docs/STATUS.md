@@ -8,6 +8,8 @@ Otto handler in tre movie eseguivano una seconda chiamata audio verso un vecchio
 
 L'utente ha provato gatto e maiale in entrambe le lingue; la figura nella finestra usa file DOREMIFA diversi in inglese e portoghese ed è udibile in entrambe. L'utente riferisce che gatto, figura, porta e api hanno stesso suono e comportamento nella reference DOSBox-X, incluso il timing delle api. Tutti i risultati e i limiti sono in VALIDATION.md; non è una verifica di tutti i puzzle o dell'intero gioco.
 
+Una seconda prova locale sostituisce gli otto handler in memoria attraverso ScummVM, mantenendo invariati i movie della copia di test. In una build Linux senza interfaccia, tutti gli handler vengono caricati e compilati; un controllo sperimentale dell'MD5 dell'intero movie evita la sostituzione se il file differisce. Un clic simulato sul gatto esegue l'handler corretto e raggiunge il gestore audio senza eseguire il vecchio percorso, diversamente dal controllo generico. L'avvio diretto non inizializza la lingua, quindi non prova l'ascolto. Non esiste ancora una build Windows con tale modifica: i confronti dell'utente si riferiscono alla precedente copia Lingo modificata.
+
 Il tentativo di cliccare gatto e figura durante l'animazione del cavallo non ha attivato le varianti previste: l'utente ha osservato input disattivati. I loro script decompilati coincidono a coppie con gli handler già testati, ma la loro accessibilità in altri stati resta da verificare. Anche gli script audio di SCENA2B e SC2BDA5 coincidono; il percorso naturale della seconda variante non è stato verificato.
 
 ## Integrità e ricerca
