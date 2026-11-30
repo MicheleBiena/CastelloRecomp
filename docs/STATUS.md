@@ -16,6 +16,8 @@ Nella prima prova interattiva di questa build, l'utente non sente gatto e figura
 
 Nella successiva prova interattiva della seconda build, l'utente conferma gatto e figura udibili in entrambe le lingue. I log mostrano i quattro file localizzati e non mostrano per questi nomi la chiamata legacy successiva. L'utente riferisce inoltre che SFX volume sembra influire su tutto l'audio provato. Vedi VALIDATION.md per i limiti.
 
+La build Windows sperimentale non ha supporto PNG: un tentativo di acquisire screenshot diagnostici ha prodotto un avviso e nessun frame della build sperimentale. Non è stato quindi possibile eseguire il confronto grafico previsto. Dopo anteprima, `tools/prune_frames.py --apply` ha rimosso 17 frame intermedi rigenerabili della prova, conservando estremi e log.
+
 Il tentativo di cliccare gatto e figura durante l'animazione del cavallo non ha attivato le varianti previste: l'utente ha osservato input disattivati. I loro script decompilati coincidono a coppie con gli handler già testati, ma la loro accessibilità in altri stati resta da verificare. Anche gli script audio di SCENA2B e SC2BDA5 coincidono; il percorso naturale della seconda variante non è stato verificato.
 
 ## Integrità e ricerca
