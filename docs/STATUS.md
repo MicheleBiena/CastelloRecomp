@@ -1,4 +1,4 @@
-# Stato al 2026-11-30
+# Stato al 2026-12-01
 
 ScummVM 2026.4.0 esegue il gioco su Windows x64 senza DOSBox o Windows 3.1, usando il rilevamento generico Director 5.0.1r26. L'utente riferisce che il gioco sembra funzionare; il log conferma diverse scene e GIOCO5. Non esiste un engine autonomo e la copertura completa non è ancora verificata.
 
@@ -17,6 +17,8 @@ Nella prima prova interattiva di questa build, l'utente non sente gatto e figura
 Nella successiva prova interattiva della seconda build, l'utente conferma gatto e figura udibili in entrambe le lingue. I log mostrano i quattro file localizzati e non mostrano per questi nomi la chiamata legacy successiva. L'utente riferisce inoltre che SFX volume sembra influire su tutto l'audio provato. Vedi VALIDATION.md per i limiti.
 
 La build Windows sperimentale non ha supporto PNG: un tentativo di acquisire screenshot diagnostici ha prodotto un avviso e nessun frame della build sperimentale. Non è stato quindi possibile eseguire il confronto grafico previsto. Dopo anteprima, `tools/prune_frames.py --apply` ha rimosso 17 frame intermedi rigenerabili della prova, conservando estremi e log.
+
+Una successiva build di laboratorio separata abilita PNG, zlib e FreeType. A parità di avvio diretto, 19 frame della scena SCENA2A e 19 della schermata SCELTA coincidono byte per byte con quelli della build ScummVM ufficiale. Gli otto handler sono caricati sui tre movie attesi e scartati sui movie modificati; nessun ascolto interattivo è stato effettuato su questa variante. Le altre scene, le dipendenze opzionali e la resa complessiva restano da verificare. Fonte e limiti in RESEARCH.md.
 
 Il tentativo di cliccare gatto e figura durante l'animazione del cavallo non ha attivato le varianti previste: l'utente ha osservato input disattivati. I loro script decompilati coincidono a coppie con gli handler già testati, ma la loro accessibilità in altri stati resta da verificare. Anche gli script audio di SCENA2B e SC2BDA5 coincidono; il percorso naturale della seconda variante non è stato verificato.
 
