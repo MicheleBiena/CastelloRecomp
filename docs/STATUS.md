@@ -22,6 +22,8 @@ Una successiva build di laboratorio separata abilita PNG, zlib e FreeType. A par
 
 Con clic sintetici su frame forzati e audio virtuale, la versione Linux di laboratorio ha inoltre eseguito il gestore localizzato del maiale e lo script 166 della porta SC2BDA5 senza eseguire il vecchio percorso audio. Per le api il clic non ha raggiunto lo sprite nel frame forzato: prova inconcludente, non difetto dimostrato. Vedi VALIDATION.md.
 
+Una variante locale separata collega una sola DLL zlib; si avvia anche in una cartella che non contiene la seconda DLL e carica gli handler nella transizione diagnostica. Altri 75 frame campionati in quattro scene coincidono con ScummVM ufficiale, ma sono avvii forzati e non verificano il gameplay completo. La variante non è ancora stata provata interattivamente; fonti e risultati in RESEARCH.md.
+
 Il tentativo di cliccare gatto e figura durante l'animazione del cavallo non ha attivato le varianti previste: l'utente ha osservato input disattivati. I loro script decompilati coincidono a coppie con gli handler già testati, ma la loro accessibilità in altri stati resta da verificare. Anche gli script audio di SCENA2B e SC2BDA5 coincidono; il percorso naturale della seconda variante non è stato verificato.
 
 ## Integrità e ricerca
