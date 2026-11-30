@@ -28,10 +28,12 @@ Per diagnostica audio riproducibile: `powershell -ExecutionPolicy Bypass -File t
 Per la build Windows sperimentale locale con sostituzione degli handler in memoria, se già compilata in `work/scummvm-win-build`, avviare dalla radice:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools/launch_scummvm.ps1 -ScummVM work/scummvm-win-build/scummvm.exe -GameCopy work/scummvm/game -Work work/scummvm/runtime-trial-interactive -GameId director:dentrostcastle -AudioDiagnostics
+powershell -ExecutionPolicy Bypass -File tools/launch_scummvm.ps1 -ScummVM work/scummvm-win-build/scummvm-v2.exe -GameCopy work/scummvm/game -Work work/scummvm/runtime-trial-v2-interactive -GameId director:dentrostcastle -AudioDiagnostics
 ```
 
 Questa prova usa la copia dei dati non modificata e conserva configurazione e log separati dalla versione già testata. L'ID sperimentale è necessario per attivare le sostituzioni; il launcher continua a usare `director:director` se non viene specificato. La build è un prototipo locale con dipendenze opzionali ridotte, non una distribuzione pronta; vedi RESEARCH.md. All'avviso di supporto incompleto di ScummVM, confermare per procedere con la prova.
+
+ScummVM dispone già di un menu accessibile durante il gioco con `Ctrl+F5`: in **Options** sono presenti impostazioni tra cui il volume. Vedi la [documentazione ufficiale](https://docs.scummvm.org/en/v2026.4.0/use_scummvm/the_launcher.html). L'efficacia dei singoli controlli con questa build e con il gioco resta da verificare; il codice Director usa il tipo effetti anche per gli stream audio di `playFile`, quindi non si può assumere una separazione indipendente tra musica, voci ed effetti.
 
 Per ricreare un esperimento isolato di risoluzione del suono del gatto: `python tools/prepare_cat_probe.py --source "C:\RetroPC\CASTELO" --workspace work --target work/scummvm/cat-probe/game --manifest work/scummvm/cat-probe/manifest.json`. Usare una nuova destinazione vuota: lo script non sovrascrive una destinazione esistente e non aggiunge l'alias se ENG e ITA non sono identici. L'esperimento duplica localmente il CD per isolarsi dalla sessione in corso, non altera le sorgenti e resta fuori Git. Avvio: `powershell -ExecutionPolicy Bypass -File tools/launch_scummvm.ps1 -GameCopy work/scummvm/cat-probe/game -Work work/scummvm/cat-probe/logs -AudioDiagnostics`.
 
