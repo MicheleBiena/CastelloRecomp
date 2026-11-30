@@ -9,6 +9,7 @@ Ambiente nativo: ScummVM 2026.4.0 Windows x64, projector e dati della copia port
 | Figura nella finestra, script 176 / DOREMIFA | Udibile in entrambe le lingue; log indicano i rispettivi file; l'utente riferisce stesso suono e comportamento nella reference | Variante script 260 non coperta con certezza |
 | Maiale, script 192 | Udibile in entrambe le lingue; i log indicano i rispettivi file | Nessun confronto specifico con la reference |
 | Porta, SCENA2B script 166 | Animazione e cigolio; log inglese risolve il file; l'utente riferisce stesso comportamento nella reference | Variante SC2BDA5 non coperta con certezza |
+| Porta, SC2BDA5 | Percorso naturale raggiunto e cigolio confermato dall'utente; log risolve PORTA2B | La prova usa lo script 62 non modificato, non il 166 modificato |
 | Api, SCENA2A / API1 | L'utente conferma suono e animazione; il log English selezionava API1; l'utente conferma lo stesso ritardo e durata percepita in DOSBox-X | La verifica non misura tempi al millisecondo; il primo log è stato sovrascritto da un successivo avvio |
 | Integrità dati | 1.613 file ISO e directory verificati con SHA-256; la copia modificata è uguale salvo le 16 variazioni previste | Solo vista ISO esposta da tar/libarchive |
 | Movie/script | Tre movie modificati caricati; i 293 script decompilati corrispondono salvo gli otto handler previsti | Non è una prova di correttezza di tutti i runtime o una decompilazione completa |
@@ -23,4 +24,4 @@ Confronto statico aggiuntivo: i decompilati delle coppie 176/260 e 182/261 sono 
 
 Sono state osservate separatamente, con avvio forzato e audio virtuale, le transizioni SCENA5 ? BIVIO ? BIVIO3 ? BIVIO4 ? SC2BDA5. Non è un percorso interattivo completo e non prova lo stato delle variabili o gli hotspot effettivamente disponibili.
 
-L'ipotesi di percorso naturale verso SC2BDA5 è descritta in RESEARCH.md: è ricostruita da script, bbox e transizioni forzate; non è stata ancora confermata con una sequenza continua di clic.
+Il percorso naturale verso SC2BDA5 descritto in RESEARCH.md è stato confermato dall'utente e dai log. La porta ha usato lo script 62 non modificato: il 166 della variante resta senza prova interattiva.

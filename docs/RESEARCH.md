@@ -144,3 +144,7 @@ Quattro prove separate con avvio forzato di frame e audio virtuale confermano le
 ### Ipotesi di percorso verso SC2BDA5
 
 L'esame dei decompilati, delle bbox e dei quattro passaggi con frame forzati suggerisce il percorso seguente, non ancora provato come sequenza di clic reali: dalla scena del mercato (`SCENA2A`), icona della torre blu nella barra a destra verso `SCENA5`; nella scena della torre, apertura in basso a destra verso `BIVIO`; nel primo corridoio arco sinistro verso `BIVIO3`; nel secondo arco destro verso `BIVIO4`; nel terzo arco sinistro verso `SC2BDA5` parte2; infine bordo inferiore della scena verso parte1. Ogni passo deve rispettare gli eventuali blocchi degli input nelle animazioni. I frame avviati direttamente non ricreano necessariamente lo stato normale e non dimostrano la disponibilità degli hotspot.
+
+### Verifica interattiva del percorso verso SC2BDA5
+
+Il 30 novembre l'utente riferisce che il percorso e la porta funzionano. Il log della sessione mostra in successione `SCENA5`, `BIVIO`, `BIVIO3`, `BIVIO4`, `SC2BDA5`, e la chiamata localizzata a `SUONI/ENG/SCENA2/PORTA2B.AIF`, senza errori sul percorso legacy. Il clic sulla porta ha eseguito lo score script 62, che non era fra quelli modificati; non compare una chiamata a 166. La prova conferma navigazione e audio nel caso osservato, non l'esecuzione interattiva dello script 166 modificato. Il suo decompilato e il gestore audio rimangono identici ai corrispondenti di SCENA2B, come documentato sopra.
