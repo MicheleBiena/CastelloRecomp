@@ -35,6 +35,14 @@ Questa prova usa la copia dei dati non modificata e conserva configurazione e lo
 
 ScummVM dispone già di un menu accessibile durante il gioco con `Ctrl+F5`: in **Options** sono presenti impostazioni tra cui il volume. Vedi la [documentazione ufficiale](https://docs.scummvm.org/en/v2026.4.0/use_scummvm/the_launcher.html). L'efficacia dei singoli controlli con questa build e con il gioco resta da verificare; il codice Director usa il tipo effetti anche per gli stream audio di `playFile`, quindi non si può assumere una separazione indipendente tra musica, voci ed effetti.
 
+La successiva build di laboratorio con PNG e FreeType, se già compilata localmente, si avvia con una configurazione separata:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/launch_scummvm.ps1 -ScummVM work/scummvm-win-png-build/scummvm.exe -GameCopy work/scummvm/game -Work work/scummvm/runtime-font-interactive -GameId director:dentrostcastle -AudioDiagnostics
+```
+
+È una prova separata: la versione precedente rimane disponibile. Prima di questa build, gli screenshot diagnostici non erano supportati; con PNG attivo sono stati effettuati solo i confronti limitati descritti in RESEARCH.md. L'ascolto interattivo di questa variante non è ancora stato confermato.
+
 Per ricreare un esperimento isolato di risoluzione del suono del gatto: `python tools/prepare_cat_probe.py --source "C:\RetroPC\CASTELO" --workspace work --target work/scummvm/cat-probe/game --manifest work/scummvm/cat-probe/manifest.json`. Usare una nuova destinazione vuota: lo script non sovrascrive una destinazione esistente e non aggiunge l'alias se ENG e ITA non sono identici. L'esperimento duplica localmente il CD per isolarsi dalla sessione in corso, non altera le sorgenti e resta fuori Git. Avvio: `powershell -ExecutionPolicy Bypass -File tools/launch_scummvm.ps1 -GameCopy work/scummvm/cat-probe/game -Work work/scummvm/cat-probe/logs -AudioDiagnostics`.
 
 Il launcher interattivo usa OpenGL per default; `-GraphicsMode surfacesdl` seleziona il backend software. È stata osservata una inizializzazione intermittente fallita di quest'ultimo (`SDL_BlitSurface failed`), quindi la soluzione OpenGL richiede comunque verifica sull'interfaccia dell'utente.
