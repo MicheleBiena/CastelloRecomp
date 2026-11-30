@@ -25,3 +25,9 @@ Confronto statico aggiuntivo: i decompilati delle coppie 176/260 e 182/261 sono 
 Sono state osservate separatamente, con avvio forzato e audio virtuale, le transizioni SCENA5 ? BIVIO ? BIVIO3 ? BIVIO4 ? SC2BDA5. Non è un percorso interattivo completo e non prova lo stato delle variabili o gli hotspot effettivamente disponibili.
 
 Il percorso naturale verso SC2BDA5 descritto in RESEARCH.md è stato confermato dall'utente e dai log. La porta ha usato lo script 62 non modificato: il 166 della variante resta senza prova interattiva.
+
+## Build Windows con correzione in memoria, seconda versione
+
+Il 30 novembre l'utente riferisce che gatto e figura nella finestra sono udibili sia in portoghese sia in inglese. Il log della sessione mostra le chiamate ai rispettivi file GATTO e DOREMIFA nelle directory ITA e ENG e la loro risoluzione; non mostra la successiva chiamata legacy per questi due nomi. La prova usa la copia dei dati invariata e l'ID sperimentale ScummVM. Non è un nuovo confronto diretto con DOSBox-X e non copre gli altri handler della build.
+
+L'utente riferisce inoltre che il controllo **SFX volume** sembra influire su tutto l'audio. L'osservazione riguarda la sessione svolta; non dimostra che tutti i suoni del gioco siano classificati allo stesso modo. I log restano locali in `work/scummvm/runtime-trial-v2-interactive/sessions/`.
