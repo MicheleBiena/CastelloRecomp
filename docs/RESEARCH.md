@@ -148,3 +148,7 @@ L'esame dei decompilati, delle bbox e dei quattro passaggi con frame forzati sug
 ### Verifica interattiva del percorso verso SC2BDA5
 
 Il 30 novembre l'utente riferisce che il percorso e la porta funzionano. Il log della sessione mostra in successione `SCENA5`, `BIVIO`, `BIVIO3`, `BIVIO4`, `SC2BDA5`, e la chiamata localizzata a `SUONI/ENG/SCENA2/PORTA2B.AIF`, senza errori sul percorso legacy. Il clic sulla porta ha eseguito lo score script 62, che non era fra quelli modificati; non compare una chiamata a 166. La prova conferma navigazione e audio nel caso osservato, non l'esecuzione interattiva dello script 166 modificato. Il suo decompilato e il gestore audio rimangono identici ai corrispondenti di SCENA2B, come documentato sopra.
+
+### Detection specifica: prova locale
+
+La build ufficiale ScummVM 2026.4.0 compilata localmente per Linux/WSL con backend `null` rileva inizialmente il projector come Director generico. Una modifica sperimentale nella copia separata e ignorata dei sorgenti usa projector e `CASTELLO/SCELTA.DIR` con tail MD5 e rileva correttamente la cartella di prova e la copia Lingo. Modificando un byte del secondo file in un'altra copia, il detector segnala una variante sconosciuta ma presenta comunque l'ID specifico come corrispondenza parziale e anche il fallback. Il comportamento dipende dall'accettazione Director delle varianti sconosciute: le impronte non sono un filtro di sicurezza né dimostrano unicità. Dettagli e limiti in DETECTION.md; nessun test interattivo su questa build o contributo upstream.

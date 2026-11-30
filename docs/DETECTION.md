@@ -13,7 +13,15 @@ Le impronte sono calcolate sulla copia originale dell'edizione portoghese dispon
 
 Il primo MD5 coincide con il valore `t:` stampato dal fallback ScummVM. Il secondo file è un possibile controllo aggiuntivo, non una garanzia di unicità: varianti con differenze solo nell'audio potrebbero condividere entrambi i file. Prima di proporre una detection, confrontare altre copie e verificare come rappresentare la scelta interna di inglese/portoghese senza attribuire erroneamente una sola lingua. La futura edizione italiana richiede identificazione indipendente.
 
-La [tabella Director di ScummVM 2026.4.0](https://github.com/scummvm/scummvm/blob/v2026.4.0/engines/director/detection_tables.h) prevede detection multi-file e modalità tail MD5. Il detector è parte di ScummVM, GPL-3.0-or-later; nessun suo codice è stato incorporato qui. Versione, flag, nome/ID, percorso del secondo file e impatto della patch Lingo devono essere verificati su una build modificata prima di proporre un contributo.
+La [tabella Director di ScummVM 2026.4.0](https://github.com/scummvm/scummvm/blob/v2026.4.0/engines/director/detection_tables.h) prevede detection multi-file e modalità tail MD5. Il detector è parte di ScummVM, GPL-3.0-or-later; nessun suo codice è stato incorporato qui.
+
+## Esperimento locale del 30 novembre 2026
+
+Su una copia locale del sorgente ufficiale 2026.4.0, commit `7d2709da5136866589f7602f5f5a7b17de03420e`, è stata compilata in WSL una build Linux con backend `null`, limitata a Director. Prima della modifica, `--detect` ha restituito `director:director` e `director-win-fallback`. Una voce sperimentale usa i due file della tabella, tail MD5, dimensioni, Windows, versione Director 500 e lingua `UNK_LANG`; l'ID provvisorio è `dentrostcastle`, il titolo visualizzato `Dentro il Castello`. Nome, ID e rappresentazione della lingua richiedono ancora revisione prima di qualsiasi proposta upstream.
+
+La build modificata riconosce come `director:dentrostcastle` sia una cartella di prova contenente i due file invariati, sia la copia Lingo sperimentale. La scansione della sottocartella funziona senza aggiungere un glob generale: Director usa percorsi completi e il detector ricava le sottocartelle dalle voci. Queste prove riguardano la detection, non la riproduzione grafica, l'audio o un eseguibile Windows modificato.
+
+Nel controllo negativo è stato alterato l'ultimo byte di una **copia** di `SCELTA.DIR`. ScummVM segnala la variante come sconosciuta e mostra sia la corrispondenza parziale con l'ID sperimentale sia il fallback generico. Director consente varianti sconosciute: la seconda impronta distingue quindi la corrispondenza esatta, ma non impedisce da sola la comparsa del titolo fra i risultati. I log sono in `reports/scummvm-detection-trial.txt`, ignorati da Git. L'esperimento non dimostra l'unicità dell'edizione né la compatibilità completa e non è stato inviato upstream.
 
 ## Riproduzione
 

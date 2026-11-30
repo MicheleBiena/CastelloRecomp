@@ -22,8 +22,10 @@ Il grafo usa soltanto destinazioni letterali nel secondo argomento di `go`/`play
 
 L'analisi dei dump BIVIO/BIVIO3 non ha trovato un `go("merli")` locale; gli avvii diagnostici dei frame vicini non provano comunque che MERLI sia irraggiungibile. Quattro transizioni verso SC2BDA5 sono state osservate con frame forzati separati, non tramite navigazione interattiva completa.
 
-Preparata una scheda per futura detection ScummVM: MD5 tail e SHA-256 di projector e SCELTA.DIR in DETECTION.md; il primo valore coincide col fallback. Il secondo file è solo un possibile controllo aggiuntivo, non prova di unicità dell'edizione. Nessuna patch upstream o build modificata è stata ancora testata.
+Preparata una scheda per futura detection ScummVM: MD5 tail e SHA-256 di projector e SCELTA.DIR in DETECTION.md; il primo valore coincide col fallback. Una build locale Linux con backend null riconosce i due file e la copia Lingo con una voce sperimentale. Se il secondo file cambia, Director presenta la voce come corrispondenza parziale sconosciuta insieme al fallback: non è un controllo di unicità. Nessun contributo è stato inviato upstream e la build non verifica la riproduzione su Windows.
 
 Pulizia del 30 novembre: rimossi frame intermedi rigenerabili, la copia ProjectorRays duplicata, gli input Director identici alle sorgenti e la vecchia copia cat-only. Prima delle ultime rimozioni sono stati confrontati hash e nomi; manifest, log, risultati e copia Lingo corrente sono conservati. Una nuova verifica conferma 1.613 file nella copia Lingo senza differenze inattese.
+
+Una successiva esecuzione di `tools/prune_frames.py` prima senza e poi con `--apply` non ha individuato ulteriori frame intermedi da rimuovere; log e riferimenti sono conservati.
 
 Il percorso naturale attraverso SCENA5, BIVIO, BIVIO3 e BIVIO4 fino a SC2BDA5 è stato confermato dall'utente e dal log; porta e audio funzionano nella prova. Il clic ha attivato lo script 62 non modificato, non lo script 166 della variante, che rimane non verificato interattivamente. Gli screenshot di riferimento sono conservati localmente e i frame intermedi sono stati ripuliti.
