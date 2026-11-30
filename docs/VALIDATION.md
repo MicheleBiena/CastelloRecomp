@@ -31,3 +31,9 @@ Il percorso naturale verso SC2BDA5 descritto in RESEARCH.md è stato confermato
 Il 30 novembre l'utente riferisce che gatto e figura nella finestra sono udibili sia in portoghese sia in inglese. Il log della sessione mostra le chiamate ai rispettivi file GATTO e DOREMIFA nelle directory ITA e ENG e la loro risoluzione; non mostra la successiva chiamata legacy per questi due nomi. La prova usa la copia dei dati invariata e l'ID sperimentale ScummVM. Non è un nuovo confronto diretto con DOSBox-X e non copre gli altri handler della build.
 
 L'utente riferisce inoltre che il controllo **SFX volume** sembra influire su tutto l'audio. L'osservazione riguarda la sessione svolta; non dimostra che tutti i suoni del gioco siano classificati allo stesso modo. I log restano locali in `work/scummvm/runtime-trial-v2-interactive/sessions/`.
+
+## Build Windows con PNG e FreeType
+
+Il 1° dicembre, alla richiesta di verificare gatto e leggibilità del menu, l'utente conferma entrambi. Il log mostra la risoluzione di `Suoni/Eng/Scena2/GATTO.AIF` e non mostra la chiamata legacy del gatto. Non risultano prove dichiarate della lingua portoghese o di altri hotspot su questa build. Non si tratta di un confronto grafico interattivo completo.
+
+Successivi clic sintetici nella build Linux/backend null e con avvii forzati mostrano: SCENA2A@1, maiale/script 192, chiamata al gestore localizzato senza chiamata legacy; SC2BDA5@115, porta/script 166, chiamata al gestore localizzato senza chiamata legacy. La lingua non è inizializzata e l'audio è virtuale; le prove non dimostrano ascolto, timing o raggiungibilità naturale. Due tentativi analoghi sulle api non hanno raggiunto lo script 183 perché il clic è arrivato dopo il ritorno alla base: risultati inconcludenti. Log locali in `reports/runtime-audio-coverage` e `reports/runtime-audio-coverage-timed`.
