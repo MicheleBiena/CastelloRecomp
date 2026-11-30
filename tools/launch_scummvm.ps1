@@ -2,6 +2,8 @@ param(
     [string]$ScummVM = (Join-Path $PSScriptRoot '..\third_party\scummvm\scummvm-2026.4.0-win32-x86_64\scummvm.exe'),
     [string]$GameCopy = (Join-Path $PSScriptRoot '..\work\scummvm\game'),
     [string]$Work = (Join-Path $PSScriptRoot '..\work\scummvm\interactive'),
+    [ValidatePattern('^director:[a-z0-9][a-z0-9_-]*$')]
+    [string]$GameId = 'director:director',
     [switch]$AudioDiagnostics,
     [ValidateSet('opengl', 'surfacesdl')]
     [string]$GraphicsMode = 'opengl'
@@ -38,7 +40,7 @@ if ($AudioDiagnostics) {
 } else {
     $arguments += '--debuglevel=3'
 }
-$arguments += 'director:director'
+$arguments += $GameId
 Push-Location -LiteralPath $workPath
 try {
     # Windows PowerShell 5.1 turns native stderr into error records. A warning
